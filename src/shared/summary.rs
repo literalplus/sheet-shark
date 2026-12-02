@@ -93,7 +93,7 @@ impl TimesheetSummary {
                 if project_summary.config.as_ref().is_some_and(|config| {
                     config.mode == crate::config::ProjectMode::KeyCommaComment
                 }) {
-                    let comment = if entry.description.starts_with('.') {
+                    let comment = if entry.description.starts_with('.') || entry.description.ends_with('.') {
                         String::new()
                     } else {
                         entry.description.clone()
